@@ -1,0 +1,110 @@
+@define-color bg             rgba(20, 21, 30, 0.55);
+@define-color ui             rgba(27, 29, 43, 0.98);
+@define-color border         #363a56;
+@define-color neutral_tone   #cbced3;
+@define-color active_blue    #86aaec;
+@define-color alert_red      #dd6777;
+@define-color cava_mauve     #c296eb;
+@define-color updates_green  #90ceaa;
+@define-color warning_yellow #ecd3a0;
+@define-color cava_glow      rgba(134, 170, 236, 0.4);
+
+* {
+    color: @neutral_tone;
+    border: none;
+    border-radius: 0;
+    font-family: "MonaspiceNe Nerd Font";
+    font-size: 12px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: @bg;
+  }
+
+tooltip {
+    background: @ui;
+    border: 1px solid @border;
+    border-radius: 4px;
+}
+
+tooltip label {
+    color: @neutral_tone;
+    padding: 6px 10px;
+}
+
+#custom-logo,
+#workspaces button,
+#custom-cava,
+#clock,
+#custom-updates,
+#idle_inhibitor,
+#cpu,
+#memory,
+#network,
+#bluetooth,
+#pulseaudio,
+#backlight,
+#battery,
+#custom-expand,
+#tray {
+    background: transparent;
+    padding: 0 10px;
+    margin: 0;
+}
+
+#custom-logo {
+    color: @active_blue; 
+    font-size: 14px;
+    padding-left: 12px;
+}
+
+#custom-cava {
+    color: @cava_mauve;
+    text-shadow: 0 0 2px @cava_glow;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    padding: 0 10px;
+    margin-bottom: 4px;
+    opacity: 1.0;
+}
+
+#workspaces button {
+    color: @neutral_tone;
+    opacity: 0.3;
+    background: transparent;
+    padding: 0 2px;
+    margin: 0;
+}
+
+#workspaces button.active {
+    color: @active_blue;
+    opacity: 1;
+    background: transparent;
+    padding: 0 2px;
+}
+
+#clock { color: @active_blue; font-weight: 800; }
+#custom-updates { color: @updates_green; }
+#idle_inhibitor { color: @neutral_tone; }
+#idle_inhibitor.activated { color: @active_blue; }
+
+#cpu { color: @neutral_tone; }
+#memory { color: @neutral_tone; }
+#network { color: @neutral_tone; }
+#bluetooth { color: @neutral_tone; }
+#pulseaudio { color: @neutral_tone; }
+#backlight { color: @neutral_tone; }
+#battery { color: @neutral_tone; padding-right: 12px; }
+
+#battery.critical:not(.charging) { color: @alert_red; }
+#battery.warning:not(.charging) { color: @warning_yellow; }
+
+#custom-expand {
+    color: @border;
+}
+
+#tray {
+    padding-right: 4px;
+}

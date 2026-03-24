@@ -1,0 +1,191 @@
+{
+    "reload_style_on_change": true,
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "spacing": 0,
+    "exclusive": true,
+    "passthrough": false,
+
+    "modules-left": [
+        "custom/logo",
+        "niri/workspaces",
+        "custom/cava"
+    ],
+
+    "modules-center": [
+        "clock",
+        "custom/updates"
+    ],
+
+    "modules-right": [
+        "group/tray-drawer",
+        "cpu", 
+        "memory", 
+        "network", 
+        "bluetooth",
+        "idle_inhibitor",
+        "pulseaudio", 
+        "backlight", 
+        "battery"
+    ],
+
+    "custom/logo": {
+        "format": "󰣇",
+        "tooltip": false,
+        "on-click": "fuzzel"
+    },
+
+    "niri/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "all-outputs": false,
+        "format-icons": {
+            "default": "󱙝",
+            "active": "󰊠"
+        }
+    },
+
+    "custom/cava": {
+        "exec": "~/.config/waybar/scripts/cava",
+        "format": "{}",
+        "tooltip": false,
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl volume 0.05+",
+        "on-scroll-down": "playerctl volume 0.05-",
+        "smooth-scrolling-threshold": 1
+    },
+
+    "clock": {
+        "format": "󱑑 {:%H:%M}",
+        "format-alt": "󰃭 {:%m/%d}",
+        "tooltip": true,
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "custom/updates": {
+        "exec": "~/.config/waybar/scripts/waybar-updates",
+        "format": "󰏗 {}",
+        "interval": 43200,
+        "on-click": "ghostty -e bash -c '~/.config/waybar/scripts/waybar-updates --update'",
+        "tooltip": true,
+        "tooltip-format": "{} Updates available"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "tooltip": true,
+        "format-icons": {
+            "activated": "󰅶",
+            "deactivated": "󰾪"
+        },
+        "tooltip-format-activated": "Idle Inhibitor: Active",
+        "tooltip-format-deactivated": "Idle Inhibitor: Inactive"
+    },
+
+    "cpu": {
+        "interval": 5,
+        "format": "CPU {usage}%",
+        "tooltip": true,
+        "tooltip-format": "CPU Usage: {usage}%",
+        "on-click": "ghostty -e btop"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "RAM {percentage}%",
+        "tooltip": true,
+        "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G\nSwap: {swapUsed:0.1f}G / {swapTotal:0.1f}G",
+        "on-click": "ghostty -e btop"
+    },
+
+    "network": {
+        "interval": 2,
+        "tooltip": true,
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "format-icons": ["󰤟", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "SSID: {essid}\nSignal: {signaldBm} dBm\nIP: {ipaddr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}",
+        "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}\n↓ {bandwidthDownBits}  ↑ {bandwidthUpBits}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "ghostty -e impala"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "tooltip": true,
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format": "Bluetooth: {status}",
+        "tooltip-format-connected": "Connected ({num_connections}):\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "󰅂 {device_alias}",
+        "on-click": "ghostty -e bluetui"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "tooltip": true,
+        "format-bluetooth": "󰂰",
+        "format-muted": "",
+        "format-headset": "󰋋",
+        "format-icons": {
+            "headphone": "󰋋",
+            "hands-free": "󰋎",
+            "headset": "󰋋",
+            "default": ["", "", ""]
+        },
+        "tooltip-format": "Volume: {volume}%",
+        "tooltip-format-muted": "Muted",
+        "on-click": "ghostty -e pulsemixer",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "backlight": {
+        "format": "{icon}",
+        "tooltip": true,
+        "on-scroll-up": "brightnessctl set +1%",
+        "on-scroll-down": "current=$(brightnessctl g); [ $current -gt 960 ] && brightnessctl set 1%- || brightnessctl set 960",
+        "format-icons": ["󰃞", "󰃝", "󰃟", "󰃠"],
+        "tooltip-format": "Brightness: {percent}%"
+    },
+
+    "battery": {
+        "interval": 2,
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󱐋 {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-full": "{icon} {capacity}%",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip": true,
+        "tooltip-format": "{timeTo}\nPower: {power:0.1f}W\nHealth: {health}%",
+        "on-click": "ghostty -e btop"
+    },
+
+    "group/tray-drawer": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 200,
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/expand", "tray"]
+    },
+
+    "custom/expand": {
+        "format": "󰅁",
+        "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 14,
+        "spacing": 5
+    }
+}

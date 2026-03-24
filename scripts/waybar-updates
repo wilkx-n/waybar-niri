@@ -1,0 +1,58 @@
+#!/bin/bash
+
+export PATH="/usr/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+
+CACHE="/tmp/waybar-updates-count"
+LOCK="/tmp/waybar-updates.lock"
+
+if [[ "$1" == "--update" ]]; then
+  clear
+  echo "Checking updates..."
+  echo
+  updates=$({
+    checkupdates
+    yay -Qua
+  } 2>/dev/null)
+  if [ -z "$updates" ]; then
+    echo "System is up to date."
+  else
+    echo "$updates"
+    echo
+    read -p "Do you want to update? (y/N): " confirm
+    if [[ $confirm == [yY] ]]; then
+      yay -Syu
+      rm -f "$CACHE"
+      pkill -RTMIN+1 waybar 2>/dev/null
+    else
+      echo "Update cancelled."
+    fi
+  fi
+  echo
+  echo "--- Process finished ---"
+  read -p "Press Enter to close..."
+  exit 0
+fi
+
+if ! mkdir "$LOCK" 2>/dev/null; then
+  for i in $(seq 1 30); do
+    [ ! -d "$LOCK" ] && break
+    sleep 1
+  done
+  [ -f "$CACHE" ] && cat "$CACHE"
+  exit 0
+fi
+
+count=$({
+  checkupdates
+  yay -Qua
+} 2>/dev/null | sed '/^$/d' | wc -l)
+
+if [ "$count" -gt 0 ]; then
+  echo "$count" >"$CACHE"
+  echo "$count"
+else
+  rm -f "$CACHE"
+  echo "0"
+fi
+
+rmdir "$LOCK" 2>/dev/null
