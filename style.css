@@ -1,5 +1,6 @@
 @define-color bg             rgba(20, 21, 30, 0.55);
 @define-color ui             rgba(27, 29, 43, 0.98);
+@define-color cava_glow      rgba(134, 170, 236, 0.4);
 @define-color border         #363a56;
 @define-color neutral_tone   #cbced3;
 @define-color active_blue    #86aaec;
@@ -7,7 +8,6 @@
 @define-color cava_mauve     #c296eb;
 @define-color updates_green  #90ceaa;
 @define-color warning_yellow #ecd3a0;
-@define-color cava_glow      rgba(134, 170, 236, 0.4);
 
 * {
     color: @neutral_tone;
